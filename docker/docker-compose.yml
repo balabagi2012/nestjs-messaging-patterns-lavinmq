@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  lavinmq:
+    image: cloudamqp/lavinmq:latest
+    container_name: lavinmq
+    restart: unless-stopped
+    ports:
+      - '5672:5672'
+      - '15672:15672'
+    command: lavinmq -D /var/lib/lavinmq
+    volumes:
+      - lavinmq_data:/var/lib/lavinmq
+
+volumes:
+  lavinmq_data:
